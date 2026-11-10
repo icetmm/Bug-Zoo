@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f1210;
+  --color-ink-2: #191d1a;
+  --color-paper: #f4efe5;
+  --color-paper-2: #e9e1d3;
+  --color-card: #fbf6ea;
+  --color-amber: #d99a45;
+  --color-moss: #7c9a76;
+  --color-rust: #d65a4a;
+
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia,
+    "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas,
+    monospace;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .paper-card {
+    background-color: var(--color-card);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent),
+      0 10px 30px -24px color-mix(in srgb, var(--color-ink) 55%, transparent);
+  }
+
+  .hairline {
+    border-color: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--color-ink) 52%, transparent);
+  }
+
+  .btn-primary {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    transition:
+      transform 120ms ease,
+      background-color 120ms ease;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-ink-2);
+  }
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-ghost {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    color: var(--color-ink);
+    transition: background-color 120ms ease;
+  }
+  .btn-ghost:hover {
+    background-color: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scan-sweep {
+  0% {
+    top: -18%;
+  }
+  100% {
+    top: 104%;
+  }
+}
+
+@keyframes scan-dot {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(1.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+.animate-scan {
+  animation: scan 1.2s ease-in-out infinite;
+}
+
+.scan-band {
+  animation: scan-sweep 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.scan-dot {
+  animation: scan-dot 1.1s ease-in-out infinite;
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-stamp {
+  animation: stamp-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-in {
+  animation: card-in 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes confetti-fall {
+  0% {
+    top: -10%;
+    opacity: 0;
+    transform: translateX(0) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    top: 108%;
+    opacity: 0;
+    transform: translateX(18px) rotate(420deg);
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10%;
+  width: 5px;
+  height: 11px;
+  animation-name: confetti-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* 小卡围绕居中的最终卡散开（全端统一，整体等比缩放适配窄屏） */
+.scatter-card {
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: var(--sw, 290px);
+}
+
+/* 空白处补的博物馆小标签 */
+.decor-tag {
+  position: absolute;
+}
+
+/* 庆祝弹层内容整体等比例缩小：手机 0.78、平板 0.9、桌面 1 */
+.celebration-body {
+  zoom: 0.78;
+}
+@media (min-width: 640px) {
+  .celebration-body {
+    zoom: 0.9;
+  }
+}
+@media (min-width: 1024px) {
+  .celebration-body {
+    zoom: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan,
+  .scan-band,
+  .scan-dot,
+  .animate-breathe,
+  .animate-fade-up,
+  .animate-stamp,
+  .animate-card-in {
+    animation: none !important;
+  }
+
+  .confetti-piece {
+    display: none;
+  }
+}

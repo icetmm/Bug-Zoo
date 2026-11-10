@@ -1,0 +1,30 @@
+{
+  "name": "bug-zoo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx --yes serve@14 out",
+    "preview": "npx --yes serve@14 out",
+    "deploy:cf": "npx --yes wrangler pages deploy out --project-name=bug-zoo",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.0",
+    "html-to-image": "^1.11.11",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0",
+    "zustand": "^5.0.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,21 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+
+# 环境变量
+.env
+.env.*
+!.env.example
+
+# 本地 Cloudflare / wrangler 状态
+.wrangler
+
+# 日志与打包产物
+*.log
+*.zip
+
+# 系统文件
+.DS_Store
+Thumbs.db
